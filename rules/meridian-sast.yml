@@ -1,0 +1,61 @@
+rules:
+  - id: meridian-sql-string-interpolation
+    message: "SQL query uses template string interpolation instead of ? placeholders (CWE-89)."
+    severity: ERROR
+    languages: [javascript]
+    patterns:
+      - pattern-either:
+          - pattern: db.prepare(`...${$X}...`)
+          - pattern: db.exec(`...${$X}...`)
+
+  - id: meridian-os-command-exec
+    message: "OS shell spawned via child_process.exec(); use native JS or execFile() (CWE-78)."
+    severity: ERROR
+    languages: [javascript]
+    pattern-either:
+      - pattern: exec(...)
+      - pattern: child_process.exec(...)
+
+  - id: meridian-weak-md5-hash
+    message: "Weak MD5 digest used; passwords require salted scrypt/Argon2id (CWE-328, CWE-916)."
+    severity: ERROR
+    languages: [javascript]
+    pattern: crypto.createHash('md5')
+
+  - id: meridian-taint-unvalidated-sendfile
+    message: "Untrusted request parameter flows into res.sendFile without allowlist check (CWE-22)."
+    severity: ERROR
+    languages: [javascript]
+    mode: taint
+    pattern-sources:
+      - pattern: req.query
+      - pattern: req.params
+    pattern-sinks:
+      - pattern: res.sendFile(...)
+
+  - id: meridian-taint-open-redirect
+    message: "Untrusted query parameter flows directly into res.redirect (CWE-601)."
+    severity: ERROR
+    languages: [javascript]
+    mode: taint
+    pattern-sources:
+      - pattern: req.query
+    pattern-sanitizers:
+      - pattern: encodeURIComponent(...)
+    pattern-sinks:
+      - pattern: res.redirect(...)
+
+  - id: meridian-ejs-unescaped-output
+    message: "Unescaped EJS raw output tag renders user data without HTML encoding (CWE-79)."
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include:
+        - "*.ejs"
+    pattern-regex: "<%-\\s*(?!include\\b)[A-Za-z_$(][^%]*%>"
+
+  - id: meridian-hardcoded-jwt-secret
+    message: "Hardcoded JWT signing secret in source code; read from environment variable (CWE-798)."
+    severity: WARNING
+    languages: [javascript]
+    pattern: const JWT_SECRET = "..."

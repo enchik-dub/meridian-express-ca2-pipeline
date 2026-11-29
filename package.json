@@ -1,0 +1,35 @@
+{
+  "name": "meridian-expenses-express",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Meridian Expenses with automated DevSecOps assurance pipeline (CA2).",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0 <23.0.0"
+  },
+  "scripts": {
+    "seed": "node seed.js",
+    "start": "node server.js",
+    "lint:sec": "eslint server.js seed.js tests/",
+    "sast:opengrep": "opengrep scan --config rules/meridian-sast.yml --exclude node_modules --severity ERROR --error .",
+    "sca:audit": "audit-ci --config audit-ci.jsonc",
+    "sca:signatures": "npm audit signatures",
+    "test:security": "node --test tests/security/access-policy.test.js tests/security/business-logic.test.js",
+    "sbom": "npm sbom --sbom-format=cyclonedx --omit=dev"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cookie-parser": "^1.4.6",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "audit-ci": "^7.1.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-security": "^4.2.1",
+    "globals": "^17.14.0",
+    "supertest": "^7.3.2"
+  }
+}

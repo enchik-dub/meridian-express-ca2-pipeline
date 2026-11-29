@@ -1,0 +1,13 @@
+#!/bin/sh
+echo "[Stage 1 Pre-Commit] Running Gitleaks staged scan and ESLint security rules..."
+export PATH="/c/Program Files/nodejs:/c/CA2/bin:/c/CA2/bin/opengrep:$PATH"
+gitleaks.exe git --pre-commit --staged --redact -v
+if [ $? -ne 0 ]; then
+  echo "BLOCKED: Secret detected in staged changes."
+  exit 1
+fi
+npx.cmd eslint server.js seed.js tests/
+if [ $? -ne 0 ]; then
+  echo "BLOCKED: ESLint security rule failed."
+  exit 1
+fi
