@@ -42,8 +42,7 @@ function currentUser(req) {
 app.get('/', (req, res) => {
   const u = currentUser(req);
   if (!u) return res.redirect('/login');
- // const rows = db.prepare('SELECT * FROM claims WHERE user_id = ? ORDER BY id DESC').all(u.uid);
-    const rows = db.prepare(`SELECT * FROM claims WHERE user_id = ${req.query.uid || u.uid} ORDER BY id DESC`).all();
+  const rows = db.prepare('SELECT * FROM claims WHERE user_id = ? ORDER BY id DESC').all(u.uid);
   res.render('index', { claims: rows, user: u });
 });
 
