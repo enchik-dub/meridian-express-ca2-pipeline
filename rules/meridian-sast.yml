@@ -23,15 +23,18 @@ rules:
     pattern: crypto.createHash('md5')
 
   - id: meridian-taint-unvalidated-sendfile
-    message: "Untrusted request parameter flows into res.sendFile without allowlist check (CWE-22)."
+    message: "Untrusted request parameter flows into file read/send without allowlist check (CWE-22)."
     severity: ERROR
     languages: [javascript]
     mode: taint
     pattern-sources:
       - pattern: req.query
       - pattern: req.params
+    pattern-sanitizers:
+      - pattern: Number(...)
     pattern-sinks:
       - pattern: res.sendFile(...)
+      - pattern: fs.readFileSync(...)
 
   - id: meridian-taint-open-redirect
     message: "Untrusted query parameter flows directly into res.redirect (CWE-601)."
@@ -56,6 +59,6 @@ rules:
 
   - id: meridian-hardcoded-jwt-secret
     message: "Hardcoded JWT signing secret in source code; read from environment variable (CWE-798)."
-    severity: WARNING
+    severity: ERROR
     languages: [javascript]
     pattern: const JWT_SECRET = "..."
