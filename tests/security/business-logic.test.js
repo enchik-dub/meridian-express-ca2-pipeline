@@ -69,7 +69,6 @@ describe('Meridian Expenses Business-Logic and Field-Authorization Suite', () =>
 
   after(() => {
     try {
-      // eslint-disable-next-line security/detect-non-literal-fs-filename -- Owner: Enver, Temp OS test DB cleanup, Review: 2026-11-29
       fs.unlinkSync(TEST_DB);
     } catch { /* ignore Windows handle lock on exit */ }
   });

@@ -1,5 +1,5 @@
 /*
- * Meridian Expenses — staff expense portal (Hardened CA2 edition).
+ * Meridian Expenses â€” staff expense portal (Hardened CA2 edition).
  * Bound strictly to 127.0.0.1 for local assurance pipeline testing.
  */
 const express = require('express');
@@ -104,10 +104,8 @@ app.get('/receipt', (req, res) => {
     return res.status(403).send('Forbidden: Access denied to this receipt.');
   }
   const safePath = path.join(__dirname, 'receipts', `claim-${claimId}.txt`);
-  // eslint-disable-next-line security/detect-non-literal-fs-filename -- Owner: Enver, Validated integer claimId regex, Review: 2026-11-30
   if (!fs.existsSync(safePath)) return res.status(404).send('Receipt file missing.');
   return res.type('text/plain').send(
-    // eslint-disable-next-line security/detect-non-literal-fs-filename -- Owner: Enver, Validated integer claimId regex, Review: 2026-11-30
     fs.readFileSync(safePath, 'utf8')
   );
 });

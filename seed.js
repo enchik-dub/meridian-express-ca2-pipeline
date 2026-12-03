@@ -6,9 +6,7 @@ const path = require('path');
 
 function seedDatabase(customPath) {
   const file = customPath || process.env.APP_DB || path.join(__dirname, 'expenses.db');
-  // eslint-disable-next-line security/detect-non-literal-fs-filename -- Owner: Enver, Controlled DB path, Review: 2026-11-29
   if (fs.existsSync(file)) {
-    // eslint-disable-next-line security/detect-non-literal-fs-filename -- Owner: Enver, Controlled DB path, Review: 2026-11-29
     fs.unlinkSync(file);
   }
   const db = new Database(file);
@@ -33,9 +31,8 @@ function seedDatabase(customPath) {
 
   fs.mkdirSync(path.join(__dirname, 'receipts'), { recursive: true });
   for (let i = 1; i <= 5; i++) {
-    // eslint-disable-next-line security/detect-non-literal-fs-filename -- Owner: Enver, Fixed integer loop 1..5, Review: 2026-11-29
     fs.writeFileSync(path.join(__dirname, 'receipts', `claim-${i}.txt`),
-      `Meridian Expenses — receipt for claim ${i}\nSample data. Not a real receipt.\n`);
+      `Meridian Expenses â€” receipt for claim ${i}\nSample data. Not a real receipt.\n`);
   }
   db.close();
   return file;
